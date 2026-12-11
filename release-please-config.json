@@ -20,9 +20,7 @@
     },
     "packages/svelte": {
       "component": "@awesome-reveal/svelte",
-      "prerelease": true,
-      "versioning": "prerelease",
-      "prerelease-type": "rc"
+      "release-as": "1.0.0"
     },
     "packages/vue": {
       "component": "@awesome-reveal/vue"
