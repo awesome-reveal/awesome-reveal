@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/awesome-reveal/awesome-reveal/compare/@awesome-reveal/svelte@1.0.0-rc.1...@awesome-reveal/svelte@1.0.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* **svelte:** leave prerelease mode and release 1.0.0 ([#402](https://github.com/awesome-reveal/awesome-reveal/issues/402)) ([5aad05c](https://github.com/awesome-reveal/awesome-reveal/commit/5aad05c5e66b9167f931865698f0f9ff856dbcc9))
+
 ## [1.0.0-rc.1](https://github.com/awesome-reveal/awesome-reveal/compare/@awesome-reveal/svelte@1.0.0-rc.0...@awesome-reveal/svelte@1.0.0-rc.1) (2026-11-28)
 
 
