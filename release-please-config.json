@@ -19,8 +19,7 @@
       "component": "react-awesome-reveal"
     },
     "packages/svelte": {
-      "component": "@awesome-reveal/svelte",
-      "release-as": "1.0.0"
+      "component": "@awesome-reveal/svelte"
     },
     "packages/vue": {
       "component": "@awesome-reveal/vue"
