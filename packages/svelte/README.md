@@ -21,7 +21,7 @@ Works with Svelte 5.46.4 and later.
 npm install @awesome-reveal/svelte
 ```
 
-The package loads its [stylesheet](#stylesheet) automatically, also in SvelteKit and in an Astro island.
+The package loads its [stylesheet](#stylesheet-setup) automatically, also in SvelteKit and in an Astro island.
 
 ## Quick start
 
@@ -181,7 +181,7 @@ The components give `revealed` to the `children` snippet, and pass the other pro
 - `when: false` during the `delay` resets the entrance, and the entrance does not play.
 - A component keeps its reveal when `as` changes. An attachment belongs to its element, so a new element, such as one in a `{#key}` block, starts a new reveal.
 
-## Stylesheet
+## Stylesheet setup
 
 The package stylesheet hides server-rendered content until it reveals. The package modules import it on the server and in the browser, so SvelteKit and Astro add it to the server HTML. To import it yourself, use `@awesome-reveal/svelte/reveal.css`.
 
