@@ -12,7 +12,7 @@
     "svelte": "catalog:"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "svelte-check": "catalog:",
     "vite": "catalog:"
   }
