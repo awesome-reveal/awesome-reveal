@@ -177,50 +177,67 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: core
-            case: core
-          - name: React 19
-            case: react
-            deps: react@19 react-dom@19 @types/react@19 @types/react-dom@19
-          - name: React 18.0.0
-            case: react
-            deps: react@18.0.0 react-dom@18.0.0 @types/react@18 @types/react-dom@18
-          - name: react-awesome-reveal
-            case: compat
-          - name: Vue 3.5.0
-            case: vue
-            deps: vue@3.5.0 @vitejs/plugin-vue vue-tsc
-          - name: Vue 3
-            case: vue
-            deps: vue@3 @vitejs/plugin-vue vue-tsc
-          - name: Svelte 5.46.4
-            case: svelte
-            deps: svelte@5.46.4 @sveltejs/vite-plugin-svelte svelte-check
-          - name: Svelte 5
-            case: svelte
-            deps: svelte@5 @sveltejs/vite-plugin-svelte svelte-check
-          - name: SvelteKit 2
-            case: sveltekit
-          - name: Astro 6.0.0
-            case: astro
-            deps: astro@6.0.0 @astrojs/check typescript@5.9
-          - name: Astro 7
-            case: astro
-            deps: astro@7 @astrojs/check typescript@5.9
-          - name: Astro 7 + React island
-            case: astro-island
-          - name: Astro 7 + Svelte island
-            case: astro-svelte-island
+          - name: Core and compatibility
+            skip-browser: true
+            cases:
+              - name: core
+                case: core
+              - name: react-awesome-reveal
+                case: compat
+          - name: React
+            cases:
+              - name: React 19
+                case: react
+                deps: react@19 react-dom@19 @types/react@19 @types/react-dom@19
+              - name: React 18.0.0
+                case: react
+                deps: react@18.0.0 react-dom@18.0.0 @types/react@18 @types/react-dom@18
+          - name: Vue
+            cases:
+              - name: Vue 3.5.0
+                case: vue
+                deps: vue@3.5.0 @vitejs/plugin-vue vue-tsc
+              - name: Vue 3
+                case: vue
+                deps: vue@3 @vitejs/plugin-vue vue-tsc
+          - name: Svelte
+            cases:
+              - name: Svelte 5.46.4
+                case: svelte
+                deps: svelte@5.46.4 @sveltejs/vite-plugin-svelte svelte-check
+              - name: Svelte 5
+                case: svelte
+                deps: svelte@5 @sveltejs/vite-plugin-svelte svelte-check
+              - name: SvelteKit 2
+                case: sveltekit
+          - name: Astro
+            cases:
+              - name: Astro 6.0.0
+                case: astro
+                deps: astro@6.0.0 @astrojs/check typescript@5.9
+              - name: Astro 7
+                case: astro
+                deps: astro@7 @astrojs/check typescript@5.9
+          - name: Astro islands
+            cases:
+              - name: Astro 7 + React island
+                case: astro-island
+              - name: Astro 7 + Svelte island
+                case: astro-svelte-island
+          - name: Next 14 and 15
+            cases:
+              - name: Next 14 + React 18
+                case: next
+                deps: next@14 react@18 react-dom@18 @types/react@18 @types/react-dom@18
+              - name: Next 15
+                case: next
+                deps: next@15 react@19 react-dom@19 @types/react@19 @types/react-dom@19
           - name: Next 16
-            case: next
-          - name: Next 15
-            case: next
-            deps: next@15 react@19 react-dom@19 @types/react@19 @types/react-dom@19
-          - name: Next 14 + React 18
-            case: next
-            deps: next@14 react@18 react-dom@18 @types/react@18 @types/react-dom@18
-          - name: Next 16 Pages Router
-            case: next-pages
+            cases:
+              - name: Next 16
+                case: next
+              - name: Next 16 Pages Router
+                case: next-pages
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -239,16 +256,28 @@ jobs:
         run: pnpm build
 
       - name: Install Chromium
-        if: matrix.case != 'core' && matrix.case != 'compat'
+        if: ${{ !matrix.skip-browser }}
         run: pnpm exec playwright install --only-shell chromium
 
-      - name: Smoke test
+      - name: Smoke tests
         env:
-          CASE: ${{ matrix.case }}
-          DEPS: ${{ matrix.deps }}
+          CASES: ${{ toJSON(matrix.cases) }}
         run: |
-          read -r -a deps <<< "$DEPS"
-          node scripts/smoke.mjs "$CASE" "${deps[@]}"
+          cases=$(jq -er '.[] | [.name, .case, (.deps // "")] | @tsv' <<< "$CASES")
+          failed=0
+          while IFS=$'\t' read -r name test_case deps; do
+            echo "::group::$name"
+            read -r -a args <<< "$deps"
+            if node scripts/smoke.mjs "$test_case" "${args[@]}" </dev/null; then
+              result=passed
+            else
+              result=failed
+              failed=1
+            fi
+            echo "::endgroup::"
+            echo "- $name $result" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$cases"
+          exit "$failed"
 
   lint:
     name: Lint
