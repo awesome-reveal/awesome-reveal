@@ -281,3 +281,17 @@ jobs:
       # tsc cannot read .astro files. The example tsconfig includes the components of packages/astro.
       - name: Type-check the Astro components
         run: pnpm --filter example-astro exec astro check
+
+  ci-passed:
+    name: CI passed
+    needs: [test, framework, package, smoke, lint]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check job results
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          jq 'map_values(.result)' <<< "$JOBS"
+          jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$JOBS"
