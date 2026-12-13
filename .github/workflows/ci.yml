@@ -240,7 +240,7 @@ jobs:
 
       - name: Install Chromium
         if: matrix.case != 'core' && matrix.case != 'compat'
-        run: pnpm exec playwright install --with-deps --only-shell chromium
+        run: pnpm exec playwright install --only-shell chromium
 
       - name: Smoke test
         env:
