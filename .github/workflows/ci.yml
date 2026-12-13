@@ -47,6 +47,7 @@ jobs:
         with:
           name: browser-test-results
           path: .vitest/
+          retention-days: 7
           include-hidden-files: true
           if-no-files-found: ignore
 
@@ -142,6 +143,7 @@ jobs:
         with:
           name: browser-test-results-${{ matrix.name }}
           path: .vitest/
+          retention-days: 7
           include-hidden-files: true
           if-no-files-found: ignore
 
@@ -297,6 +299,23 @@ jobs:
         with:
           cache: true
           require-lockfile: true
+
+      - name: Check Playwright image versions
+        run: |
+          version=$(yq -er '.importers["."].devDependencies.playwright.version | select(. != null)' pnpm-lock.yaml)
+          export IMAGE="mcr.microsoft.com/playwright:v$version-noble"
+          yq -e '.jobs.test.container.image == strenv(IMAGE) and .jobs.framework.container.image == strenv(IMAGE)' .github/workflows/ci.yml || {
+            echo "::error::Use $IMAGE for the test and framework jobs."
+            exit 1
+          }
+
+      - name: Lint workflows
+        run: |
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl -fsSL --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$archive"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
 
       - name: Lint
         run: pnpm lint
