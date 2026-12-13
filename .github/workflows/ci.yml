@@ -273,6 +273,7 @@ jobs:
             else
               result=failed
               failed=1
+              echo "::error title=Smoke ($name)::$test_case failed"
             fi
             echo "::endgroup::"
             echo "- $name $result" >> "$GITHUB_STEP_SUMMARY"
