@@ -9,6 +9,16 @@ paths:
 - Set `permissions: {}` for the workflow, and give each job only the permissions that it uses.
 - Check out with `persist-credentials: false`.
 - Run `actionlint` after each change.
+- Upgrade `actionlint` manually in the `Lint workflows` step of `.github/workflows/ci.yml`. Dependabot does not update the download URL.
+  1. Set the shell variable `version` to the [release number](https://github.com/rhysd/actionlint/releases) without the `v` prefix.
+  2. Update both parts of the `curl` URL. Use `v<version>` for the tag and `actionlint_<version>_linux_amd64.tar.gz` for the archive.
+  3. Get the SHA-256 from the same release.
+
+     ```sh
+     gh release download "v$version" -R rhysd/actionlint -p "actionlint_${version}_checksums.txt" -O - | grep -F "actionlint_${version}_linux_amd64.tar.gz"
+     ```
+
+  4. Replace the hash on the `sha256sum --check` line with the first field of the output.
 - The `lint` job runs `astro check` in the Astro example, because `tsc` cannot read `.astro` files.
 - The `test` job uses the catalog version of each framework. The `framework` job tests the newest version of each older major in a peer range, or the lowest version of a range with one major. It runs the unit, SSR and browser projects of its package in Chromium only, in the Playwright container. It sets `shell: bash`, because its steps split the matrix values with `read -r -a`. The Astro example needs the current Astro major.
 - Run the browser tests in the `mcr.microsoft.com/playwright` container, with `--user 1001` as the Playwright CI guide shows. The image has the browsers and their system packages.
