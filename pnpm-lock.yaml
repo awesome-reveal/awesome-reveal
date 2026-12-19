@@ -208,8 +208,8 @@ catalogs:
       specifier: ^5.60.2
       version: 5.60.2
     svelte-check:
-      specifier: ^4.7.9
-      version: 4.7.9
+      specifier: ^4.8.0
+      version: 4.8.0
     typescript:
       specifier: ^6.0.3
       version: 6.0.3
@@ -383,7 +383,7 @@ importers:
         version: 7.3.3(svelte@5.60.2)(vite@8.4.1(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.1))
       svelte-check:
         specifier: 'catalog:'
-        version: 4.7.9(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3)
+        version: 4.8.0(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3)
       vite:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(jiti@2.6.1)(yaml@2.9.1)
@@ -468,7 +468,7 @@ importers:
         version: 5.60.2
       svelte-check:
         specifier: 'catalog:'
-        version: 4.7.9(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3)
+        version: 4.8.0(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3)
       vitest-browser-svelte:
         specifier: 'catalog:'
         version: 3.1.0(svelte@5.60.2)(vitest@5.1.2)
@@ -1785,6 +1785,10 @@ packages:
 
   '@sveltejs/load-config@0.2.3':
     resolution: {integrity: sha512-VT3qmUb8pRV2QrZjd8iAmtg8lf4W0TIjZbvXtz5MKei/q96teWZgGJyyidJzOjzZzvdq616eSRVeMYIQChUTAQ==}
+    engines: {node: '>= 18.0.0'}
+
+  '@sveltejs/load-config@0.2.4':
+    resolution: {integrity: sha512-7DhNT+Yc8xTaWsMpTRokkpr1WBuI/LGK2EI+s5m2f/5YkfP2IhRP6e6fzf3Q5CeuwFmBD64rNWxPPVdtCpcybQ==}
     engines: {node: '>= 18.0.0'}
 
   '@sveltejs/package@3.0.3':
@@ -3455,13 +3459,13 @@ packages:
     resolution: {integrity: sha512-zFObLMyZeEwzAoKCyu1B91U79K2t7ApXuQfo8OuxwXLDgcKxuwM+YvcbIhm6QWqz7mHUH1TVytR1PwVVjEuMig==}
     engines: {node: '>=14.18'}
 
-  svelte-check@4.7.9:
-    resolution: {integrity: sha512-hr1mKIZOdY9JSBt1KC7GoWMJbZr6x95wzdFxMOObACSf+Z8tBEr6dp+xpPuAQm3/YwTXQULUVMKDyyWqR7aPBw==}
+  svelte-check@4.8.0:
+    resolution: {integrity: sha512-ODLTE5asl7FuWP3C6pKnsYCaf+oGia/aMTVTFFH4prVHU+CKjKTNekdailb4ct8GWjMJJmacVEmyp7G59NaHdg==}
     engines: {node: '>= 18.0.0'}
     hasBin: true
     peerDependencies:
       svelte: ^4.0.0 || ^5.0.0
-      typescript: ^5.0.0 || ^6.0.0
+      typescript: ^5.0.0 || ^6.0.0 || ^7.1.0
 
   svelte2tsx@0.7.63:
     resolution: {integrity: sha512-gRgz/V6wOx0NDZhm6OMD2VIh+/HrgZc3k6ibX93rkNPEkWNn/P3Uhb1fYCqOrimEUpQd8r65dhiHZIJXSQBeow==}
@@ -5123,6 +5127,8 @@ snapshots:
 
   '@sveltejs/load-config@0.2.3': {}
 
+  '@sveltejs/load-config@0.2.4': {}
+
   '@sveltejs/package@3.0.3(svelte@5.60.2)(typescript@6.0.3)':
     dependencies:
       '@sveltejs/load-config': 0.2.3
@@ -6763,10 +6769,10 @@ snapshots:
       has-flag: 4.0.0
       supports-color: 7.2.0
 
-  svelte-check@4.7.9(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3):
+  svelte-check@4.8.0(picomatch@4.0.7)(svelte@5.60.2)(typescript@6.0.3):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
-      '@sveltejs/load-config': 0.2.3
+      '@sveltejs/load-config': 0.2.4
       chokidar: 4.0.3
       fdir: 6.5.0(picomatch@4.0.7)
       picocolors: 1.1.1
