@@ -26,7 +26,7 @@
     "lint-staged": "^17.6.3",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "publint": "^0.3.25",
     "typescript": "catalog:",
     "vite": "catalog:",
