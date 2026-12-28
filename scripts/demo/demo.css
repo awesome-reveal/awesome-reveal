@@ -1,0 +1,210 @@
+:root {
+  --ink: #181b36;
+  --paper: #eef0f7;
+  --pencil: #9fd3e6;
+  --marker: #ffd23f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 14px "Hanken Grotesk";
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font: 800 34px/0.95 "Bricolage Grotesque";
+  font-stretch: 78%;
+  letter-spacing: -0.01em;
+}
+
+section {
+  position: relative;
+  height: 360px;
+  padding: 36px;
+}
+
+/* The proportions of the icon: the card leans 10 degrees, and its third line is behind the glass. */
+.hero .copy {
+  padding-top: 18px;
+}
+
+.name {
+  font: 800 17px "Bricolage Grotesque";
+  font-stretch: 78%;
+}
+
+h1 {
+  margin: 12px 0 20px;
+  font-size: 58px;
+  line-height: 0.9;
+}
+
+h1 span {
+  display: block;
+}
+
+.frameworks {
+  display: flex;
+  gap: 6px;
+}
+
+.frameworks li {
+  padding: 5px 10px;
+  border: 1px solid color-mix(in oklab, var(--paper) 24%, var(--ink));
+  border-radius: 99px;
+  font-size: 12px;
+}
+
+.icon {
+  position: absolute;
+  top: 88px;
+  right: 50px;
+}
+
+.sheet,
+.grid article {
+  background: var(--marker);
+  box-shadow:
+    inset 0 1.5px 0 #fff0a0,
+    0 6px 14px rgb(8 9 24 / 40%);
+  color: var(--ink);
+}
+
+.sheet {
+  width: 186px;
+  height: 224px;
+  border-radius: 28px;
+  rotate: -10deg;
+}
+
+.sheet i {
+  position: absolute;
+  left: 31px;
+  width: 84px;
+  height: 17px;
+  border-radius: 9px;
+  background: var(--ink);
+}
+
+.sheet i:nth-child(1) {
+  top: 38px;
+  width: 124px;
+  height: 20px;
+}
+
+.sheet i:nth-child(2) {
+  top: 78px;
+}
+
+.sheet i:nth-child(3) {
+  top: 194px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-content: start;
+  padding-top: 32px;
+}
+
+.grid article {
+  height: 100px;
+  padding: 18px 16px;
+  border-radius: 16px;
+}
+
+.grid h3 {
+  font: 800 25px/1 "Bricolage Grotesque";
+  font-stretch: 78%;
+}
+
+.grid code {
+  display: block;
+  margin-top: 14px;
+  font: 500 11.5px "JetBrains Mono";
+}
+
+.platform h2 {
+  margin: 4px 0 18px;
+}
+
+.rows li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in oklab, var(--paper) 14%, var(--ink));
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--paper) 7%, var(--ink));
+  font-size: 16px;
+}
+
+.rows li::before {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--marker);
+  content: "";
+}
+
+.outro {
+  padding-top: 92px;
+  text-align: center;
+}
+
+.outro h2 {
+  font-size: 62px;
+}
+
+.outro em {
+  color: var(--marker);
+  font-style: normal;
+}
+
+.outro p {
+  margin-top: 18px;
+  color: var(--pencil);
+  font: 500 17px "JetBrains Mono";
+}
+
+.glass {
+  position: fixed;
+  inset: auto 14px 14px;
+  height: 68px;
+  border: 1px solid rgb(255 225 150 / 38%);
+  border-radius: 20px;
+  background: linear-gradient(rgb(120 110 170 / 26%), rgb(60 50 100 / 34%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    inset 0 -1px 0 rgb(255 200 90 / 30%);
+  backdrop-filter: blur(7px) brightness(0.72) saturate(1.15);
+}
+
+.glass code {
+  position: absolute;
+  inset: 0 22px;
+  display: flex;
+  align-items: center;
+  font: 500 15px "JetBrains Mono";
+  text-shadow: 0 1px 6px var(--ink);
+  white-space: pre;
+}

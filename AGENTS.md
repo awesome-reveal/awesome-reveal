@@ -24,6 +24,7 @@ The scripts and `pnpm exec` use the Node version in `devEngines.runtime`. A bare
 - `pnpm exec tsc -p packages/<package>/test`: type-check the tests. For Vue, run `pnpm --filter @awesome-reveal/vue exec vue-tsc -p test`. For Svelte, run `pnpm --filter @awesome-reveal/svelte exec svelte-check --tsconfig test/tsconfig.json`. `pnpm build` type-checks only `src`.
 - `pnpm test:package`: build, then test the `dist` output with Vitest, publint and attw.
 - `pnpm build`, then `node scripts/smoke.mjs <core|react|compat|vue|svelte|sveltekit|astro|astro-island|astro-svelte-island|next|next-pages> [dependency@version ...]`: install the packed tarballs into a clean project and build it. Most cases also load the build in Chromium. CI runs the matrix.
+- `pnpm exec node scripts/demo/record.mjs`: record `.github/assets/demo.gif`, the banner of the READMEs and of the organization profile. It needs `ffmpeg`. The page in `scripts/demo` uses the sources of core.
 - `pnpm lint` and `pnpm format`: lint and format the files. CI runs `pnpm format:check`.
 
 The pre-commit hook runs oxlint and oxfmt on the staged files. CI runs the tests. The commit-msg hook runs commitlint with the Conventional Commits rules.
